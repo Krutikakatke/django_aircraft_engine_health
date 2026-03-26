@@ -1,0 +1,165 @@
+{% load static %}
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>{% block title %}AERO_CORE{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            background: "#09111f",
+            surface: "#10192d",
+            panel: "#161f35",
+            panelSoft: "#1c2740",
+            panelLine: "#25324f",
+            primary: "#ffb874",
+            secondary: "#8dbbe6",
+            textMain: "#ecf2ff",
+            textSoft: "#96a3c2",
+            success: "#4ade80",
+            warning: "#f59e0b",
+            danger: "#f87171"
+          },
+          fontFamily: {
+            headline: ["Space Grotesk", "sans-serif"],
+            body: ["Inter", "sans-serif"]
+          },
+          boxShadow: {
+            cockpit: "0 25px 70px rgba(0, 0, 0, 0.35)"
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top left, rgba(255, 184, 116, 0.15), transparent 26%),
+        radial-gradient(circle at 85% 20%, rgba(108, 159, 255, 0.12), transparent 22%),
+        linear-gradient(180deg, #0a1120 0%, #10192d 45%, #09111f 100%);
+    }
+
+    .glass-panel {
+      background: rgba(16, 25, 45, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .nav-link-active {
+      background: linear-gradient(90deg, rgba(255, 184, 116, 0.14), rgba(255, 184, 116, 0.02));
+      color: #ffb874;
+      box-shadow: inset 3px 0 0 #ffb874;
+    }
+
+    .profile-menu[open] summary .chevron {
+      transform: rotate(180deg);
+    }
+
+    .profile-menu summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .app-shell {
+      display: block;
+      min-height: calc(100vh - 80px);
+    }
+
+    .top-nav-link {
+      display: inline-flex;
+      align-items: center;
+      height: 40px;
+      white-space: nowrap;
+      letter-spacing: 0.18em;
+    }
+  </style>
+</head>
+<body class="font-body text-textMain">
+  <header class="fixed inset-x-0 top-0 z-50 border-b border-white/5 bg-[#09111f]/90 backdrop-blur-xl">
+    <div class="flex h-20 items-center justify-between px-4 md:px-6 xl:px-8">
+      <div class="flex min-w-0 items-center gap-3">
+        <span class="material-symbols-outlined text-3xl text-primary">rocket_launch</span>
+        <div class="min-w-0">
+          <p class="truncate font-headline text-2xl font-bold tracking-[0.08em] text-primary">AERO_MAINTENANCE</p>
+          <p class="text-[10px] uppercase tracking-[0.35em] text-textSoft">Command Surface</p>
+        </div>
+      </div>
+      <nav class="hidden flex-1 items-center justify-center gap-8 px-6 text-[11px] font-semibold uppercase text-textSoft xl:flex">
+        {% for item in app_nav_items %}
+          <a href="{% url item.url_name %}" class="top-nav-link {% if active_page == item.key %}text-primary{% else %}hover:text-white{% endif %} transition-colors">{{ item.label }}</a>
+        {% endfor %}
+      </nav>
+      <div class="flex shrink-0 items-center gap-3">
+        {% if is_superadmin %}
+          <a href="{% url 'access_requests' %}" class="hidden rounded-xl border border-primary/30 bg-primary/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-primary transition hover:bg-primary hover:text-[#2d1600] md:inline-flex">
+            Admin Panel
+          </a>
+        {% endif %}
+        <details class="profile-menu relative">
+          <summary class="flex cursor-pointer list-none items-center gap-3 rounded-full border border-white/10 bg-white/5 px-3 py-2 hover:border-primary/40 hover:bg-white/10">
+          <div class="flex h-10 w-10 items-center justify-center rounded-full bg-primary/15 text-sm font-bold text-primary">
+            {{ profile_name|default:request.user.username|slice:":1"|upper }}
+          </div>
+          <div class="hidden text-left md:block">
+            <p class="text-sm font-semibold text-white">{{ profile_name|default:request.user.username }}</p>
+            <p class="text-[11px] uppercase tracking-[0.18em] text-textSoft">{{ profile_role }}</p>
+          </div>
+          <span class="material-symbols-outlined chevron text-textSoft transition-transform">expand_more</span>
+          </summary>
+          <div class="glass-panel absolute right-0 top-16 w-80 rounded-2xl p-5 shadow-cockpit">
+            <div class="flex items-center gap-4">
+              <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/15 text-xl font-bold text-primary">
+                {{ profile_name|default:request.user.username|slice:":1"|upper }}
+              </div>
+              <div>
+                <p class="font-headline text-2xl font-bold text-white">{{ profile_name|default:request.user.username }}</p>
+                <p class="text-sm text-textSoft">{{ profile_email }}</p>
+              </div>
+            </div>
+            <div class="mt-5 grid grid-cols-2 gap-3 text-sm">
+              <div class="rounded-2xl border border-white/5 bg-white/5 p-3">
+                <p class="text-[10px] uppercase tracking-[0.2em] text-textSoft">Role</p>
+                <p class="mt-2 font-semibold text-white">{{ profile_role }}</p>
+              </div>
+              <div class="rounded-2xl border border-white/5 bg-white/5 p-3">
+                <p class="text-[10px] uppercase tracking-[0.2em] text-textSoft">Status</p>
+                <p class="mt-2 font-semibold text-white">{{ profile_status }}</p>
+              </div>
+            </div>
+            <div class="mt-4 rounded-2xl border border-white/5 bg-[#0d1527] p-4">
+              <p class="text-[10px] uppercase tracking-[0.2em] text-textSoft">Username</p>
+              <p class="mt-1 text-sm text-white">{{ request.user.username }}</p>
+            </div>
+            <a href="{% url 'logout' %}" class="mt-5 inline-flex w-full items-center justify-center rounded-xl border border-primary/35 px-4 py-3 text-sm font-semibold text-primary transition hover:bg-primary hover:text-[#2d1600]">
+              Sign Out
+            </a>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-shell w-full pt-20">
+    <main class="min-w-0 px-4 py-8 md:px-6 md:py-10 xl:px-8">
+      {% if messages %}
+        <div class="mb-6 space-y-3">
+          {% for message in messages %}
+            <div class="rounded-2xl border px-4 py-3 text-sm {% if message.tags == 'success' %}border-emerald-400/25 bg-emerald-400/10 text-emerald-100{% elif message.tags == 'error' %}border-red-400/25 bg-red-400/10 text-red-100{% else %}border-white/10 bg-white/5 text-textMain{% endif %}">
+              {{ message }}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</body>
+</html>

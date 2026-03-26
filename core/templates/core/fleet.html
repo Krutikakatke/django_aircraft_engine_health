@@ -1,0 +1,60 @@
+{% extends "core/base_app.html" %}
+
+{% block title %}AERO_CORE | Fleet Status{% endblock %}
+
+{% block content %}
+<section class="mb-8">
+  <p class="text-sm font-semibold uppercase tracking-[0.35em] text-primary">Fleet Status</p>
+  <h1 class="mt-3 font-headline text-4xl font-bold text-white">Operational Fleet Overview</h1>
+  <p class="mt-3 max-w-3xl text-textSoft">This screen keeps the current telemetry summary in a fleet-style view so operators can quickly spot whether the engine is healthy, drifting, or critical.</p>
+</section>
+
+<section class="glass-panel relative overflow-hidden rounded-[32px] p-8 shadow-cockpit">
+  <div class="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(141,187,230,0.14),transparent_20%),radial-gradient(circle_at_75%_30%,rgba(255,184,116,0.16),transparent_26%)]"></div>
+  <div class="relative">
+    <div class="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+      <div>
+        <p class="text-xs uppercase tracking-[0.25em] text-textSoft">Tracked Asset</p>
+        <h2 class="mt-3 font-headline text-3xl font-bold text-white">ENGINE-01</h2>
+        <p class="mt-2 text-sm text-textSoft">AERO_CORE monitored turbine unit</p>
+      </div>
+      <div class="inline-flex items-center gap-3 rounded-full border border-white/10 bg-[#0d1527]/80 px-4 py-2">
+        <span class="h-2.5 w-2.5 rounded-full" style="background-color: {{ color|default:'#96a3c2' }};"></span>
+        <span class="font-semibold text-white">{{ health|default:"No live reading" }}</span>
+      </div>
+    </div>
+
+    <div class="mt-8 grid gap-4 lg:grid-cols-4">
+      <div class="rounded-[28px] border border-white/5 bg-[#0d1527]/75 p-5">
+        <p class="text-xs uppercase tracking-[0.22em] text-textSoft">Total Engines</p>
+        <p class="mt-4 font-headline text-5xl font-bold text-white">1</p>
+      </div>
+      <div class="rounded-[28px] border border-white/5 bg-[#0d1527]/75 p-5">
+        <p class="text-xs uppercase tracking-[0.22em] text-textSoft">Healthy</p>
+        <p class="mt-4 font-headline text-5xl font-bold text-emerald-300">{% if health == "Good" %}1{% else %}0{% endif %}</p>
+      </div>
+      <div class="rounded-[28px] border border-white/5 bg-[#0d1527]/75 p-5">
+        <p class="text-xs uppercase tracking-[0.22em] text-textSoft">Warning</p>
+        <p class="mt-4 font-headline text-5xl font-bold text-amber-300">{% if health == "Warning" %}1{% else %}0{% endif %}</p>
+      </div>
+      <div class="rounded-[28px] border border-white/5 bg-[#0d1527]/75 p-5">
+        <p class="text-xs uppercase tracking-[0.22em] text-textSoft">Critical</p>
+        <p class="mt-4 font-headline text-5xl font-bold text-rose-300">{% if health == "Critical" %}1{% else %}0{% endif %}</p>
+      </div>
+    </div>
+
+    <div class="mt-8 rounded-[28px] border border-white/5 bg-[#0d1527]/75 p-6">
+      <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <div>
+          <p class="text-xs uppercase tracking-[0.22em] text-textSoft">Remaining Useful Life</p>
+          <p class="mt-3 font-headline text-5xl font-bold text-white">{{ cycles|default:"--" }} <span class="text-xl text-primary">cycles</span></p>
+        </div>
+        <div class="text-sm text-textSoft">Live telemetry will update this card after each prediction run.</div>
+      </div>
+      <div class="mt-5 h-3 overflow-hidden rounded-full bg-white/5">
+        <div class="h-full rounded-full" style="width: {% if cycles %}{{ cycles }}%{% else %}5%{% endif %}; background-color: {{ color|default:'#96a3c2' }};"></div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

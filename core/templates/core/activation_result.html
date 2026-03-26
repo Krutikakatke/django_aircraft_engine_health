@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AERO_CORE | Account Activation</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body class="min-h-screen bg-[#0c1324] text-white" style="font-family: Inter, sans-serif;">
+  <main class="flex min-h-screen items-center justify-center px-6">
+    <div class="w-full max-w-xl rounded-3xl border border-white/10 bg-white/5 p-10 text-center backdrop-blur-xl">
+      {% if success %}
+      <div class="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-500/15 text-3xl text-emerald-300">✓</div>
+      <h1 class="font-['Space_Grotesk'] text-4xl font-bold">Account Activated</h1>
+      <p class="mt-4 text-slate-300">Your access request has been approved. You can now sign in to AERO_CORE.</p>
+      {% else %}
+      <div class="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-red-500/15 text-3xl text-red-300">!</div>
+      <h1 class="font-['Space_Grotesk'] text-4xl font-bold">Activation Link Invalid</h1>
+      <p class="mt-4 text-slate-300">This activation link is invalid or has already expired. Please register again to request a fresh email.</p>
+      {% endif %}
+      <a href="{% url 'login' %}" class="mt-8 inline-block rounded-xl border border-[#ffb874]/40 px-6 py-3 font-semibold text-[#ffb874] transition hover:bg-[#ffb874] hover:text-[#2d1600]">
+        Go To Login
+      </a>
+    </div>
+  </main>
+</body>
+</html>

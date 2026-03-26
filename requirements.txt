@@ -1,0 +1,6 @@
+django==4.2
+joblib==1.5.2
+numpy==2.0.2
+pandas==2.3.2
+scikit-learn==1.6.1
+tensorflow==2.18.1

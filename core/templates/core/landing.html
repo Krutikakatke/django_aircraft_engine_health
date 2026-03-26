@@ -1,0 +1,234 @@
+{% load static %}
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AERO_CORE | Predictive Maintenance</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-tertiary-fixed-variant": "#004c69",
+              "on-surface-variant": "#c6c6cd",
+              "on-secondary-fixed": "#111c2d",
+              "background": "#0c1324",
+              "error-container": "#93000a",
+              "primary": "#ffb874",
+              "on-surface": "#dce1fb",
+              "primary-fixed-dim": "#ffb874",
+              "on-primary-fixed": "#2d1600",
+              "on-primary-container": "#bd6d00",
+              "surface-container-lowest": "#070d1f",
+              "surface-variant": "#2e3447",
+              "surface-container": "#191f31",
+              "primary-container": "#271200",
+              "tertiary-fixed-dim": "#7bd0ff",
+              "on-primary": "#4b2800",
+              "outline-variant": "#45464d",
+              "surface-container-high": "#23293c",
+              "on-error-container": "#ffdad6",
+              "tertiary-fixed": "#c4e7ff",
+              "inverse-on-surface": "#2a3043",
+              "on-tertiary-fixed": "#001e2c",
+              "surface": "#0c1324",
+              "on-secondary-fixed-variant": "#3c475a",
+              "on-secondary": "#263143",
+              "outline": "#909097",
+              "secondary-container": "#3e495d",
+              "on-primary-fixed-variant": "#6a3b00",
+              "secondary": "#bcc7de",
+              "surface-tint": "#ffb874",
+              "surface-container-low": "#151b2d",
+              "on-tertiary": "#00354a",
+              "surface-bright": "#33394c",
+              "primary-fixed": "#ffdcbf",
+              "tertiary-container": "#001a27",
+              "surface-dim": "#0c1324",
+              "surface-container-highest": "#2e3447",
+              "on-secondary-container": "#aeb9d0",
+              "on-tertiary-container": "#008abb",
+              "tertiary": "#7bd0ff",
+              "error": "#ffb4ab",
+              "on-error": "#690005",
+              "inverse-surface": "#dce1fb",
+              "inverse-primary": "#8c5000",
+              "on-background": "#dce1fb",
+              "secondary-fixed-dim": "#bcc7de",
+              "secondary-fixed": "#d8e3fb"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body {
+            background-color: #0c1324;
+            color: #dce1fb;
+            font-family: 'Inter', sans-serif;
+        }
+        .glass-panel {
+            background: rgba(46, 52, 71, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .aviation-gradient {
+            background: linear-gradient(135deg, #ffb874 0%, #bd6d00 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+  </head>
+<body class="selection:bg-primary selection:text-on-primary">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#0c1324]/80 backdrop-blur-xl shadow-[0_40px_40px_-15px_rgba(12,19,36,0.08)]">
+<div class="flex justify-between items-center px-8 h-20 w-full max-w-none">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-[#ffb874] text-3xl" data-icon="flight_takeoff">flight_takeoff</span>
+<span class="text-2xl font-black tracking-tighter text-[#ffb874] uppercase font-['Space_Grotesk']">AERO_CORE</span>
+</div>
+
+<div class="flex items-center gap-4">
+
+    <a href="{% url 'login' %}" 
+       class="px-6 py-2 border border-primary text-primary rounded-md font-bold hover:bg-primary hover:text-black transition-all">
+        LOGIN
+    </a>
+
+</div>
+
+</div>
+</div>
+</header>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="hero">
+
+  <video autoplay muted loop playsinline class="landing-video">
+    <source src="{% static 'core/videos/plane.mp4' %}" type="video/mp4">
+  </video>
+
+  <div class="hero-content">
+    <span class="tag">NEXT-GEN ENGINE INTELLIGENCE</span>
+
+    <h1>
+      Predict.<br>
+      Prevent.<br>
+      <span class="highlight">Fly.</span>
+    </h1>
+
+    
+
+    <a href="{% url 'login' %}">
+  <button>GET STARTED</button>
+    </a>
+  </div>
+</section>
+<section class="features-section py-32 px-8">
+
+  <div class="max-w-7xl mx-auto">
+
+    <!-- TITLE -->
+    <div class="mb-20">
+      <h2 class="section-title text-white text-3xl font-bold hidden-left">
+        Precision Engineering
+      </h2>
+      <div class="w-20 h-1 bg-primary mt-2"></div>
+    </div>
+
+    <!-- GRID -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+      <!-- LSTM CARD -->
+      <div class="card hidden-card card-lstm">
+
+        <h3 class="text-2xl font-bold mb-2">
+          Deep Learning LSTM
+        </h3>
+
+        <p class="text-sm text-gray-200 mb-6">
+          Advanced sequence modeling to detect engine degradation patterns.
+        </p>
+
+        
+
+      </div>
+
+      <!-- RUL CARD -->
+      <div class="card hidden-card card-rul">
+
+        <h3 class="text-2xl font-bold mb-2">
+          RUL Prediction
+        </h3>
+
+        <p class="text-sm text-gray-200 mb-6">
+          Predict remaining useful life with high accuracy in real time.
+        </p>
+
+        
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('show');
+      }
+    });
+  }, { threshold: 0.2 }); // 👈 important
+
+  document.querySelectorAll('.hidden-left, .hidden-card').forEach(el => {
+    observer.observe(el);
+  });
+});
+</script>
+<!-- Footer -->
+<footer class="bg-[#0c1324] w-full py-12 border-t border-[#45464d]/15">
+<div class="flex flex-col md:flex-row justify-between items-center px-12 gap-8 max-w-none">
+<div class="flex flex-col gap-4">
+<div class="font-bold text-[#ffb874] text-xl tracking-tight font-headline">AERO_CORE</div>
+<div class="font-['Inter'] text-[10px] uppercase tracking-widest text-slate-500">© 2024 AERO_CORE PREDICTIVE SYSTEMS. ALL RIGHTS RESERVED.</div>
+</div>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="font-['Inter'] text-[10px] uppercase tracking-widest text-slate-500 hover:text-[#ffb874] transition-colors" href="#">Privacy Policy</a>
+<a class="font-['Inter'] text-[10px] uppercase tracking-widest text-slate-500 hover:text-[#ffb874] transition-colors" href="#">Terms of Service</a>
+<a class="font-['Inter'] text-[10px] uppercase tracking-widest text-slate-500 hover:text-[#ffb874] transition-colors" href="#">Documentation</a>
+<a class="font-['Inter'] text-[10px] uppercase tracking-widest text-slate-500 hover:text-[#ffb874] transition-colors" href="#">Support</a>
+</div>
+<div class="flex gap-4">
+
+
+</div>
+</div>
+</footer>
+</body></html>

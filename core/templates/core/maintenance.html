@@ -1,0 +1,70 @@
+{% extends "core/base_app.html" %}
+
+{% block title %}AERO_CORE | Maintenance Logs{% endblock %}
+
+{% block content %}
+<section class="mb-8">
+  <p class="text-sm font-semibold uppercase tracking-[0.35em] text-primary">Maintenance Logs</p>
+  <h1 class="mt-3 font-headline text-4xl font-bold text-white">Recommended Maintenance Actions</h1>
+  <p class="mt-3 max-w-3xl text-textSoft">The maintenance stream translates the latest telemetry into a clear action narrative for engineering teams.</p>
+</section>
+
+<section class="relative">
+  <div class="absolute bottom-0 left-[18px] top-0 w-px bg-gradient-to-b from-primary/50 via-white/15 to-transparent"></div>
+  <div class="space-y-6">
+    <article class="relative flex gap-5">
+      <div class="relative z-10 mt-4 h-10 w-10 shrink-0 rounded-full border border-white/10 bg-[#0d1527]"></div>
+      <div class="glass-panel w-full rounded-[28px] p-6 shadow-cockpit">
+        <div class="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
+          <div>
+            <p class="text-xs uppercase tracking-[0.22em] text-primary">AI Diagnosis</p>
+            <h2 class="mt-2 font-headline text-2xl font-bold text-white">
+              {% if health == "Critical" %}
+                Immediate maintenance required
+              {% elif health == "Warning" %}
+                Performance degradation detected
+              {% elif health == "Good" %}
+                System operating normally
+              {% else %}
+                Waiting for telemetry input
+              {% endif %}
+            </h2>
+          </div>
+          <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs uppercase tracking-[0.22em] text-textSoft">Live</span>
+        </div>
+
+        <div class="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          <div class="rounded-2xl border border-white/5 bg-[#0d1527] p-4">
+            <p class="text-xs uppercase tracking-[0.2em] text-textSoft">Status</p>
+            <p class="mt-3 font-semibold" style="color: {{ color|default:'#96a3c2' }};">{{ health|default:"Pending" }}</p>
+          </div>
+          <div class="rounded-2xl border border-white/5 bg-[#0d1527] p-4">
+            <p class="text-xs uppercase tracking-[0.2em] text-textSoft">RUL</p>
+            <p class="mt-3 font-semibold text-white">{{ cycles|default:"--" }} cycles</p>
+          </div>
+          <div class="rounded-2xl border border-white/5 bg-[#0d1527] p-4">
+            <p class="text-xs uppercase tracking-[0.2em] text-textSoft">Vibration</p>
+            <p class="mt-3 font-semibold text-white">{{ vibration|default:"--" }} ips</p>
+          </div>
+          <div class="rounded-2xl border border-white/5 bg-[#0d1527] p-4">
+            <p class="text-xs uppercase tracking-[0.2em] text-textSoft">Pressure</p>
+            <p class="mt-3 font-semibold text-white">{{ pressure|default:"--" }} psi</p>
+          </div>
+        </div>
+
+        <div class="mt-6 rounded-[24px] border border-white/5 bg-[#0d1527] p-5 text-sm leading-7 text-textSoft">
+          {% if health == "Critical" %}
+            The prediction model is signaling a critical condition. Prioritize inspection and isolate the engine before the next cycle.
+          {% elif health == "Warning" %}
+            The engine is trending away from baseline. Schedule an inspection window and compare the next upload against the current drift.
+          {% elif health == "Good" %}
+            The engine remains in a stable operating envelope. Continue routine monitoring and upload fresh telemetry after the next flight set.
+          {% else %}
+            Upload telemetry from the dashboard to generate a maintenance recommendation.
+          {% endif %}
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+{% endblock %}

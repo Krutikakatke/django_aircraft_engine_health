@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>AERO_CORE | Approval Pending</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body class="min-h-screen bg-[#0c1324] text-white" style="font-family: Inter, sans-serif;">
+  <main class="flex min-h-screen items-center justify-center px-6">
+    <div class="w-full max-w-2xl rounded-[32px] border border-white/10 bg-[#161f35]/80 p-10 text-center shadow-2xl backdrop-blur-xl">
+      <div class="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-[24px] bg-[#ffb874]/12 text-[#ffb874]">
+        <span style="font-size: 34px;">✉</span>
+      </div>
+      <h1 class="font-['Space_Grotesk'] text-5xl font-bold tracking-tight">Check Your Email</h1>
+      <p class="mx-auto mt-5 max-w-2xl text-2xl font-medium leading-relaxed text-slate-100">
+        We received the access request for <span class="text-[#ffb874]">{{ email }}</span>.
+      </p>
+      <p class="mx-auto mt-4 max-w-xl text-lg leading-8 text-slate-400">
+        Your account stays inactive until the superadmin approves it from the access control panel. After approval, an activation link is sent to your email so you can sign in.
+      </p>
+      <a href="{% url 'login' %}" class="mt-10 inline-flex items-center justify-center rounded-2xl border border-[#ffb874]/35 px-8 py-4 text-lg font-semibold text-[#ffb874] transition hover:bg-[#ffb874] hover:text-[#2d1600]">
+        Return To Login
+      </a>
+    </div>
+  </main>
+</body>
+</html>

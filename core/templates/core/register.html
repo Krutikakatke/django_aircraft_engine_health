@@ -1,0 +1,167 @@
+{% load static %}
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AERO_CORE | Request Credentials</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "background": "#0c1324",
+          "surface": "#151b2d",
+          "surface-soft": "#23293c",
+          "primary": "#ffb874",
+          "primary-deep": "#bd6d00",
+          "outline": "#909097",
+          "text": "#dce1fb",
+          "muted": "#aeb9d0",
+          "error": "#ffb4ab"
+        },
+        fontFamily: {
+          "headline": ["Space Grotesk"],
+          "body": ["Inter"]
+        }
+      }
+    }
+  }
+</script>
+<style>
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+  .glass-card {
+    background: linear-gradient(180deg, rgba(20, 27, 45, 0.88), rgba(13, 18, 31, 0.78));
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+  }
+  .aviation-gradient {
+    background: linear-gradient(135deg, #ffb874 0%, #d6850a 100%);
+  }
+</style>
+</head>
+<body class="min-h-screen overflow-x-hidden bg-background text-text font-body">
+  <div class="fixed inset-0">
+    <img src="{% static 'core/images/login-bg.jpg' %}" alt="Aircraft" class="h-full w-full object-cover opacity-30">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,184,116,0.18),transparent_30%),linear-gradient(115deg,rgba(12,19,36,0.96),rgba(12,19,36,0.78),rgba(4,15,32,0.92))]"></div>
+    <div class="absolute inset-0 bg-[linear-gradient(90deg,transparent_0%,rgba(123,208,255,0.08)_100%)]"></div>
+  </div>
+
+  <header class="relative z-10 flex items-center justify-between px-8 py-6">
+    <div class="flex items-center gap-3">
+      <span class="material-symbols-outlined text-primary text-2xl">flight_takeoff</span>
+      <span class="font-headline text-2xl font-black tracking-tight text-primary uppercase">AERO_MAINTENANCE</span>
+    </div>
+    <nav class="hidden gap-8 text-xs font-semibold uppercase tracking-[0.25em] text-muted md:flex">
+      <span>Fleet</span>
+      <span>Analytics</span>
+      <span>Sensors</span>
+    </nav>
+  </header>
+
+  <main class="relative z-10 flex min-h-[calc(100vh-96px)] items-center justify-center px-6 py-10">
+    <div class="glass-card w-full max-w-md rounded-[28px] border border-white/10 p-8 md:p-10">
+      <div class="mb-8 text-center">
+        <div class="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-white/5 ring-1 ring-white/10">
+          <span class="material-symbols-outlined text-primary text-3xl">person_add</span>
+        </div>
+        <h1 class="font-headline text-4xl font-bold tracking-tight text-white">REQUEST CREDENTIALS</h1>
+        <p class="mt-2 text-sm text-muted">Secure Access Terminal • Maintenance Protocol</p>
+      </div>
+
+      {% if error %}
+      <div class="mb-6 rounded-xl border border-red-400/30 bg-red-500/10 px-4 py-3 text-sm text-red-100">
+        {{ error }}
+      </div>
+      {% endif %}
+
+      <form method="POST" class="space-y-5">
+        {% csrf_token %}
+
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div>
+            <label class="mb-2 ml-1 block text-[10px] font-bold uppercase tracking-[0.25em] text-muted">First Name</label>
+            <div class="relative">
+              <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">badge</span>
+              <input type="text" name="first_name" value="{{ form_data.first_name|default:'' }}" required class="w-full rounded-xl border border-white/10 bg-[#070d1f]/75 py-4 pl-12 pr-4 text-white outline-none transition focus:border-primary focus:ring-0" placeholder="John">
+            </div>
+            {% if field_errors.first_name %}<p class="mt-2 text-xs text-error">{{ field_errors.first_name.0 }}</p>{% endif %}
+          </div>
+
+          <div>
+            <label class="mb-2 ml-1 block text-[10px] font-bold uppercase tracking-[0.25em] text-muted">Last Name</label>
+            <div class="relative">
+              <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">person</span>
+              <input type="text" name="last_name" value="{{ form_data.last_name|default:'' }}" required class="w-full rounded-xl border border-white/10 bg-[#070d1f]/75 py-4 pl-12 pr-4 text-white outline-none transition focus:border-primary focus:ring-0" placeholder="Doe">
+            </div>
+            {% if field_errors.last_name %}<p class="mt-2 text-xs text-error">{{ field_errors.last_name.0 }}</p>{% endif %}
+          </div>
+        </div>
+
+        <div>
+          <label class="mb-2 ml-1 block text-[10px] font-bold uppercase tracking-[0.25em] text-muted">Email Address</label>
+          <div class="relative">
+            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">alternate_email</span>
+            <input type="email" name="email" value="{{ form_data.email|default:'' }}" required class="w-full rounded-xl border border-white/10 bg-[#070d1f]/75 py-4 pl-12 pr-4 text-white outline-none transition focus:border-primary focus:ring-0" placeholder="j.doe@aerospace.com">
+          </div>
+          {% if field_errors.email %}<p class="mt-2 text-xs text-error">{{ field_errors.email.0 }}</p>{% endif %}
+        </div>
+
+        <div>
+          <label class="mb-2 ml-1 block text-[10px] font-bold uppercase tracking-[0.25em] text-muted">System Role</label>
+          <div class="relative">
+            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">work</span>
+            <select name="role" required class="w-full appearance-none rounded-xl border border-white/10 bg-[#070d1f]/75 py-4 pl-12 pr-12 text-white outline-none transition focus:border-primary focus:ring-0">
+              {% for value, label in role_choices %}
+              <option value="{{ value }}" {% if form_data.role == value %}selected{% endif %}>{{ label }}</option>
+              {% endfor %}
+            </select>
+            <span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-outline">expand_more</span>
+          </div>
+          {% if field_errors.role %}<p class="mt-2 text-xs text-error">{{ field_errors.role.0 }}</p>{% endif %}
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div>
+            <label class="mb-2 ml-1 block text-[10px] font-bold uppercase tracking-[0.25em] text-muted">Password</label>
+            <div class="relative">
+              <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">lock</span>
+              <input type="password" name="password1" required class="w-full rounded-xl border border-white/10 bg-[#070d1f]/75 py-4 pl-12 pr-4 text-white outline-none transition focus:border-primary focus:ring-0" placeholder="••••••••">
+            </div>
+            {% if field_errors.password1 %}<p class="mt-2 text-xs text-error">{{ field_errors.password1.0 }}</p>{% endif %}
+          </div>
+
+          <div>
+            <label class="mb-2 ml-1 block text-[10px] font-bold uppercase tracking-[0.25em] text-muted">Confirm</label>
+            <div class="relative">
+              <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">verified_user</span>
+              <input type="password" name="password2" required class="w-full rounded-xl border border-white/10 bg-[#070d1f]/75 py-4 pl-12 pr-4 text-white outline-none transition focus:border-primary focus:ring-0" placeholder="••••••••">
+            </div>
+            {% if field_errors.password2 %}<p class="mt-2 text-xs text-error">{{ field_errors.password2.0 }}</p>{% endif %}
+          </div>
+        </div>
+
+        {% if non_field_errors %}<p class="text-xs text-error">{{ non_field_errors.0 }}</p>{% endif %}
+
+        <button type="submit" class="aviation-gradient mt-2 w-full rounded-xl py-4 text-sm font-black uppercase tracking-[0.2em] text-[#2d1600] transition hover:brightness-110">
+          Request Access
+        </button>
+      </form>
+
+      <div class="mt-6 text-center">
+        <a href="{% url 'login' %}" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.25em] text-primary transition hover:text-white">
+          <span class="material-symbols-outlined text-base">arrow_back</span>
+          Back To Login
+        </a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
